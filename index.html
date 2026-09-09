@@ -143,46 +143,44 @@
 
         /* BOTÃO */
 
-        button {
+        .arrow-button {
 
-            margin-top: 32px;
+    margin-top: 28px;
 
-            padding: 13px 32px;
+    padding: 8px 18px;
 
-            border:
-                1px solid rgba(255, 255, 255, 0.45);
+    border: none;
 
-            border-radius: 40px;
+    background: transparent;
 
-            background:
-                rgba(0, 0, 0, 0.25);
+    color: white;
 
-            backdrop-filter: blur(5px);
+    font-size: 42px;
 
-            color: white;
+    font-family: Georgia, "Times New Roman", serif;
 
-            font-family: Georgia, "Times New Roman", serif;
+    cursor: pointer;
 
-            font-size: 16px;
+    opacity: 0;
 
-            cursor: pointer;
+    animation:
+        aparecerBotao 1s ease 0.8s forwards;
 
-            opacity: 0;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
 
-            animation:
-                aparecerBotao 1s ease 1.2s forwards;
+    text-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.8);
+}
 
-            transition: 0.3s;
-        }
+.arrow-button:hover {
 
-        button:hover {
+    background: transparent;
 
-            background:
-                rgba(255, 255, 255, 0.15);
+    transform: translateX(8px);
 
-            transform:
-                translateY(-2px);
-        }
+}
 
         /* SEGUNDA MENSAGEM */
 
@@ -292,35 +290,17 @@
 
         <section class="content">
 
-            <div class="frog">
-                🐸
-            </div>
-
-
             <div id="inicio">
 
-                <h1>
-                    Oi, linda!
-                </h1>
+    <h1>
+        Oi, linda!
+    </h1>
 
-                <p class="message">
+    <button onclick="abrirSurpresa()" class="arrow-button">
+        →
+    </button>
 
-                    Primeiro de tudo,<br>
-
-                    Feliz aniversário
-                    <span class="heart">♡</span>
-
-                </p>
-
-
-                <button onclick="abrirSurpresa()">
-
-                    continuar
-
-                </button>
-
-            </div>
-
+</div>
 
             <div
                 id="surpresa"
