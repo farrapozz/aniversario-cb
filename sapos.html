@@ -34,9 +34,9 @@
             background-image:
                 linear-gradient(
                     to bottom,
-                    rgba(4, 12, 26, 0.35) 0%,
-                    rgba(4, 12, 26, 0.12) 50%,
-                    rgba(4, 12, 26, 0.30) 100%
+                    rgba(4, 12, 26, 0.25) 0%,
+                    rgba(4, 12, 26, 0.10) 50%,
+                    rgba(4, 12, 26, 0.35) 100%
                 ),
                 url("./sapoFundo.jpeg");
             background-size: cover;
@@ -44,28 +44,17 @@
             background-repeat: no-repeat;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-end;
         }
 
-        /* CONTEÚDO */
+        /* CONTEÚDO POSICIONADO NA PARTE INFERIOR PARA NÃO TAMPAR A FRASE */
         .content {
             position: relative;
             z-index: 2;
-            width: min(94%, 880px);
+            width: min(94%, 760px);
             text-align: center;
-            padding: 36px 16px;
+            padding: 20px 16px 32px;
             animation: aparecer 1.2s ease forwards;
-        }
-
-        h1 {
-            font-size: clamp(28px, 6vw, 48px);
-            font-weight: normal;
-            line-height: 1.2;
-            margin-bottom: 34px;
-            color: #fffdf7;
-            text-shadow:
-                0 2px 14px rgba(2, 8, 20, 0.92),
-                0 0 28px rgba(2, 8, 20, 0.75);
         }
 
         /* GRADE DOS 3 SAPOS */
@@ -73,7 +62,7 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            gap: clamp(16px, 4vw, 44px);
+            gap: clamp(14px, 3.5vw, 36px);
             flex-wrap: wrap;
         }
 
@@ -87,7 +76,7 @@
             flex-direction: column;
             align-items: center;
             transition: transform 0.35s ease, filter 0.35s ease;
-            filter: drop-shadow(0 12px 20px rgba(2, 8, 20, 0.9));
+            filter: drop-shadow(0 10px 18px rgba(2, 8, 20, 0.9));
         }
 
         .frog-card:nth-child(1) {
@@ -104,24 +93,25 @@
 
         .frog-card:hover,
         .frog-card:focus-visible {
-            transform: translateY(-10px) scale(1.06);
-            filter: drop-shadow(0 14px 26px rgba(255, 224, 130, 0.5));
+            transform: translateY(-8px) scale(1.06);
+            filter: drop-shadow(0 12px 22px rgba(255, 224, 130, 0.55));
             outline: none;
         }
 
+        /* TAMANHO REDUZIDO DOS SAPOS */
         .frog-svg {
-            width: clamp(145px, 24vw, 205px);
+            width: clamp(110px, 16vw, 150px);
             height: auto;
         }
 
         /* BOTÃO VOLTAR */
         .back-link {
             display: inline-block;
-            margin-top: 38px;
-            color: rgba(255, 255, 255, 0.9);
+            margin-top: 22px;
+            color: rgba(255, 255, 255, 0.92);
             text-decoration: none;
-            font-size: 30px;
-            padding: 6px 14px;
+            font-size: 28px;
+            padding: 4px 12px;
             transition: transform 0.3s ease, color 0.3s ease;
             text-shadow: 0 2px 12px rgba(2, 8, 20, 0.95);
         }
@@ -151,7 +141,7 @@
                 transform: translateY(0);
             }
             50% {
-                transform: translateY(-8px);
+                transform: translateY(-7px);
             }
         }
 
@@ -162,23 +152,20 @@
             }
 
             .content {
-                padding: 28px 12px;
-            }
-
-            h1 {
-                margin-bottom: 24px;
+                padding: 16px 10px 24px;
             }
 
             .frogs-grid {
-                gap: 16px;
+                gap: 10px;
             }
 
             .frog-svg {
-                width: 145px;
+                width: 96px;
             }
 
             .back-link {
-                margin-top: 26px;
+                margin-top: 16px;
+                font-size: 26px;
             }
         }
     </style>
@@ -187,21 +174,15 @@
 <body>
     <main class="scene">
         <section class="content">
-            <h1>Escolha um sapinho...</h1>
-
             <div class="frogs-grid">
                 <!-- SAPINHO 1 (PRESENTE VERMELHO COM LAÇO DOURADO) -->
                 <button type="button" class="frog-card" aria-label="Sapinho com presente número 1">
                     <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Patinhas traseiras -->
                         <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
                         <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
-                        <!-- Corpo -->
                         <ellipse cx="100" cy="144" rx="54" ry="48" fill="#4ea858" />
                         <ellipse cx="100" cy="150" rx="38" ry="34" fill="#a7e09b" />
-                        <!-- Cabeça -->
                         <ellipse cx="100" cy="84" rx="52" ry="36" fill="#4ea858" />
-                        <!-- Olhos -->
                         <circle cx="70" cy="52" r="18" fill="#4ea858" />
                         <circle cx="130" cy="52" r="18" fill="#4ea858" />
                         <circle cx="70" cy="52" r="12" fill="#ffffff" />
@@ -210,28 +191,21 @@
                         <circle cx="128" cy="50" r="6" fill="#132a18" />
                         <circle cx="74" cy="48" r="2" fill="#ffffff" />
                         <circle cx="130" cy="48" r="2" fill="#ffffff" />
-                        <!-- Bochechas e sorriso -->
                         <ellipse cx="64" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
 
-                        <!-- CAIXA DE PRESENTE 1 (VERMELHA) -->
-                        <!-- Laço superior -->
+                        <!-- CAIXA DE PRESENTE 1 -->
                         <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
                         <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
                         <circle cx="100" cy="117" r="4.5" fill="#ffca28" stroke="#c79100" stroke-width="1.5" />
-                        <!-- Corpo da caixa -->
                         <rect x="66" y="128" width="68" height="54" rx="6" fill="#b71c1c" stroke="#7f0000" stroke-width="2.5" />
-                        <!-- Fita vertical -->
                         <rect x="94" y="128" width="12" height="54" fill="#ffd54f" />
-                        <!-- Tampa da caixa -->
                         <rect x="62" y="117" width="76" height="14" rx="4" fill="#d32f2f" stroke="#7f0000" stroke-width="2.5" />
                         <rect x="94" y="117" width="12" height="14" fill="#ffe082" />
-                        <!-- Etiqueta redonda com o número 1 -->
                         <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#c79100" stroke-width="2" />
                         <text x="100" y="164" text-anchor="middle" fill="#7f0000" font-family="Georgia, serif" font-size="24" font-weight="bold">1</text>
 
-                        <!-- Mãozinhas segurando a caixa -->
                         <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                         <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
@@ -257,7 +231,7 @@
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
 
-                        <!-- CAIXA DE PRESENTE 2 (DOURADA) -->
+                        <!-- CAIXA DE PRESENTE 2 -->
                         <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#e53935" stroke="#8e0000" stroke-width="1.5" />
                         <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#e53935" stroke="#8e0000" stroke-width="1.5" />
                         <circle cx="100" cy="117" r="4.5" fill="#d32f2f" stroke="#8e0000" stroke-width="1.5" />
@@ -268,7 +242,6 @@
                         <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#8e0000" stroke-width="2" />
                         <text x="100" y="164" text-anchor="middle" fill="#8e0000" font-family="Georgia, serif" font-size="24" font-weight="bold">2</text>
 
-                        <!-- Mãozinhas segurando a caixa -->
                         <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                         <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
@@ -294,7 +267,7 @@
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
 
-                        <!-- CAIXA DE PRESENTE 3 (VERDE-ESMERALDA) -->
+                        <!-- CAIXA DE PRESENTE 3 -->
                         <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
                         <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
                         <circle cx="100" cy="117" r="4.5" fill="#ffca28" stroke="#c79100" stroke-width="1.5" />
@@ -305,7 +278,6 @@
                         <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#c79100" stroke-width="2" />
                         <text x="100" y="164" text-anchor="middle" fill="#1b5e20" font-family="Georgia, serif" font-size="24" font-weight="bold">3</text>
 
-                        <!-- Mãozinhas segurando a caixa -->
                         <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                         <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
