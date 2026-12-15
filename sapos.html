@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escolha um sapinho ♡</title>
+    <title>Escolha um presente ♡</title>
 
     <style>
         * {
@@ -26,7 +26,7 @@
             background: #050f1e;
         }
 
-        /* FUNDO COM A IMAGEM FLORESTA.PNG */
+        /* FUNDO COM A IMAGEM SAPOFUNDO.JPEG */
         .scene {
             position: relative;
             width: 100%;
@@ -34,9 +34,9 @@
             background-image:
                 linear-gradient(
                     to bottom,
-                    rgba(4, 12, 26, 0.42) 0%,
-                    rgba(4, 12, 26, 0.28) 50%,
-                    rgba(4, 12, 26, 0.48) 100%
+                    rgba(4, 12, 26, 0.35) 0%,
+                    rgba(4, 12, 26, 0.12) 50%,
+                    rgba(4, 12, 26, 0.30) 100%
                 ),
                 url("./sapoFundo.jpeg");
             background-size: cover;
@@ -190,14 +190,18 @@
             <h1>Escolha um sapinho...</h1>
 
             <div class="frogs-grid">
-                <!-- SAPINHO 1 -->
-                <button type="button" class="frog-card" aria-label="Sapinho número 1">
-                    <svg class="frog-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="52" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="148" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="100" cy="138" rx="54" ry="48" fill="#4ea858" />
-                        <ellipse cx="100" cy="144" rx="38" ry="34" fill="#a7e09b" />
+                <!-- SAPINHO 1 (PRESENTE VERMELHO COM LAÇO DOURADO) -->
+                <button type="button" class="frog-card" aria-label="Sapinho com presente número 1">
+                    <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Patinhas traseiras -->
+                        <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <!-- Corpo -->
+                        <ellipse cx="100" cy="144" rx="54" ry="48" fill="#4ea858" />
+                        <ellipse cx="100" cy="150" rx="38" ry="34" fill="#a7e09b" />
+                        <!-- Cabeça -->
                         <ellipse cx="100" cy="84" rx="52" ry="36" fill="#4ea858" />
+                        <!-- Olhos -->
                         <circle cx="70" cy="52" r="18" fill="#4ea858" />
                         <circle cx="130" cy="52" r="18" fill="#4ea858" />
                         <circle cx="70" cy="52" r="12" fill="#ffffff" />
@@ -206,24 +210,40 @@
                         <circle cx="128" cy="50" r="6" fill="#132a18" />
                         <circle cx="74" cy="48" r="2" fill="#ffffff" />
                         <circle cx="130" cy="48" r="2" fill="#ffffff" />
+                        <!-- Bochechas e sorriso -->
                         <ellipse cx="64" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                        <rect x="64" y="116" width="72" height="58" rx="10" fill="#8d5b3c" stroke="#5c3a24" stroke-width="3" />
-                        <rect x="70" y="122" width="60" height="46" rx="6" fill="#a9714b" />
-                        <circle cx="62" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <circle cx="138" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <text x="100" y="156" text-anchor="middle" fill="#fffdf7" font-family="Georgia, serif" font-size="34" font-weight="bold">1</text>
+
+                        <!-- CAIXA DE PRESENTE 1 (VERMELHA) -->
+                        <!-- Laço superior -->
+                        <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
+                        <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
+                        <circle cx="100" cy="117" r="4.5" fill="#ffca28" stroke="#c79100" stroke-width="1.5" />
+                        <!-- Corpo da caixa -->
+                        <rect x="66" y="128" width="68" height="54" rx="6" fill="#b71c1c" stroke="#7f0000" stroke-width="2.5" />
+                        <!-- Fita vertical -->
+                        <rect x="94" y="128" width="12" height="54" fill="#ffd54f" />
+                        <!-- Tampa da caixa -->
+                        <rect x="62" y="117" width="76" height="14" rx="4" fill="#d32f2f" stroke="#7f0000" stroke-width="2.5" />
+                        <rect x="94" y="117" width="12" height="14" fill="#ffe082" />
+                        <!-- Etiqueta redonda com o número 1 -->
+                        <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#c79100" stroke-width="2" />
+                        <text x="100" y="164" text-anchor="middle" fill="#7f0000" font-family="Georgia, serif" font-size="24" font-weight="bold">1</text>
+
+                        <!-- Mãozinhas segurando a caixa -->
+                        <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
+                        <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
                 </button>
 
-                <!-- SAPINHO 2 -->
-                <button type="button" class="frog-card" aria-label="Sapinho número 2">
-                    <svg class="frog-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="52" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="148" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="100" cy="138" rx="54" ry="48" fill="#4ea858" />
-                        <ellipse cx="100" cy="144" rx="38" ry="34" fill="#a7e09b" />
+                <!-- SAPINHO 2 (PRESENTE DOURADO COM LAÇO VERMELHO) -->
+                <button type="button" class="frog-card" aria-label="Sapinho com presente número 2">
+                    <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <ellipse cx="100" cy="144" rx="54" ry="48" fill="#4ea858" />
+                        <ellipse cx="100" cy="150" rx="38" ry="34" fill="#a7e09b" />
                         <ellipse cx="100" cy="84" rx="52" ry="36" fill="#4ea858" />
                         <circle cx="70" cy="52" r="18" fill="#4ea858" />
                         <circle cx="130" cy="52" r="18" fill="#4ea858" />
@@ -236,21 +256,31 @@
                         <ellipse cx="64" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                        <rect x="64" y="116" width="72" height="58" rx="10" fill="#8d5b3c" stroke="#5c3a24" stroke-width="3" />
-                        <rect x="70" y="122" width="60" height="46" rx="6" fill="#a9714b" />
-                        <circle cx="62" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <circle cx="138" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <text x="100" y="156" text-anchor="middle" fill="#fffdf7" font-family="Georgia, serif" font-size="34" font-weight="bold">2</text>
+
+                        <!-- CAIXA DE PRESENTE 2 (DOURADA) -->
+                        <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#e53935" stroke="#8e0000" stroke-width="1.5" />
+                        <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#e53935" stroke="#8e0000" stroke-width="1.5" />
+                        <circle cx="100" cy="117" r="4.5" fill="#d32f2f" stroke="#8e0000" stroke-width="1.5" />
+                        <rect x="66" y="128" width="68" height="54" rx="6" fill="#e6a82e" stroke="#9e6d0b" stroke-width="2.5" />
+                        <rect x="94" y="128" width="12" height="54" fill="#d32f2f" />
+                        <rect x="62" y="117" width="76" height="14" rx="4" fill="#f6be44" stroke="#9e6d0b" stroke-width="2.5" />
+                        <rect x="94" y="117" width="12" height="14" fill="#e53935" />
+                        <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#8e0000" stroke-width="2" />
+                        <text x="100" y="164" text-anchor="middle" fill="#8e0000" font-family="Georgia, serif" font-size="24" font-weight="bold">2</text>
+
+                        <!-- Mãozinhas segurando a caixa -->
+                        <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
+                        <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
                 </button>
 
-                <!-- SAPINHO 3 -->
-                <button type="button" class="frog-card" aria-label="Sapinho número 3">
-                    <svg class="frog-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="52" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="148" cy="175" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="100" cy="138" rx="54" ry="48" fill="#4ea858" />
-                        <ellipse cx="100" cy="144" rx="38" ry="34" fill="#a7e09b" />
+                <!-- SAPINHO 3 (PRESENTE VERDE-ESMERALDA COM LAÇO DOURADO) -->
+                <button type="button" class="frog-card" aria-label="Sapinho com presente número 3">
+                    <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
+                        <ellipse cx="100" cy="144" rx="54" ry="48" fill="#4ea858" />
+                        <ellipse cx="100" cy="150" rx="38" ry="34" fill="#a7e09b" />
                         <ellipse cx="100" cy="84" rx="52" ry="36" fill="#4ea858" />
                         <circle cx="70" cy="52" r="18" fill="#4ea858" />
                         <circle cx="130" cy="52" r="18" fill="#4ea858" />
@@ -263,11 +293,21 @@
                         <ellipse cx="64" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
                         <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                        <rect x="64" y="116" width="72" height="58" rx="10" fill="#8d5b3c" stroke="#5c3a24" stroke-width="3" />
-                        <rect x="70" y="122" width="60" height="46" rx="6" fill="#a9714b" />
-                        <circle cx="62" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <circle cx="138" cy="145" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <text x="100" y="156" text-anchor="middle" fill="#fffdf7" font-family="Georgia, serif" font-size="34" font-weight="bold">3</text>
+
+                        <!-- CAIXA DE PRESENTE 3 (VERDE-ESMERALDA) -->
+                        <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
+                        <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
+                        <circle cx="100" cy="117" r="4.5" fill="#ffca28" stroke="#c79100" stroke-width="1.5" />
+                        <rect x="66" y="128" width="68" height="54" rx="6" fill="#1b5e20" stroke="#0d3b12" stroke-width="2.5" />
+                        <rect x="94" y="128" width="12" height="54" fill="#ffd54f" />
+                        <rect x="62" y="117" width="76" height="14" rx="4" fill="#2e7d32" stroke="#0d3b12" stroke-width="2.5" />
+                        <rect x="94" y="117" width="12" height="14" fill="#ffe082" />
+                        <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#c79100" stroke-width="2" />
+                        <text x="100" y="164" text-anchor="middle" fill="#1b5e20" font-family="Georgia, serif" font-size="24" font-weight="bold">3</text>
+
+                        <!-- Mãozinhas segurando a caixa -->
+                        <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
+                        <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
                 </button>
             </div>
