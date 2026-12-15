@@ -26,26 +26,41 @@
             background: #06100d;
         }
 
-        /* FUNDO */
+        /* FUNDO VETORIAL */
         .scene {
             position: relative;
             width: 100%;
             min-height: 100dvh;
-            /* Confira no GitHub se o arquivo está salvo exatamente como "floresta.png" (tudo em minúsculas) na mesma pasta do index.html */
-            background-image:
-                linear-gradient(
-                    rgba(2, 10, 8, 0.18),
-                    rgba(2, 10, 8, 0.30)
-                ),
-                url("./floresta.png");
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
+            background: #06100d;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
+            overflow: hidden;
         }
 
+        .bg-forest {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .firefly {
+            animation: piscar 4s ease-in-out infinite alternate;
+        }
+
+        .firefly:nth-child(2) { animation-delay: 1.2s; animation-duration: 5s; }
+        .firefly:nth-child(3) { animation-delay: 2.5s; animation-duration: 3.5s; }
+        .firefly:nth-child(4) { animation-delay: 0.7s; animation-duration: 4.6s; }
+        .firefly:nth-child(5) { animation-delay: 1.9s; animation-duration: 5.2s; }
+
+        @keyframes piscar {
+            0% { opacity: 0.15; transform: translateY(0); }
+            100% { opacity: 0.95; transform: translateY(-10px); }
+        }
+        
         /* LEVE ESCURECIMENTO PARA O TEXTO */
         .scene::after {
             content: "";
@@ -211,4 +226,91 @@
     </main>
 </body>
 
+<!-- CENÁRIO DE FLORESTA NOTURNA EM SVG -->
+        <svg class="bg-forest" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <!-- Céu noturno -->
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#040d0a" />
+                    <stop offset="55%" stop-color="#0b241c" />
+                    <stop offset="100%" stop-color="#12382b" />
+                </linearGradient>
+
+                <!-- Brilho da lua -->
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#e8f5e9" stop-opacity="0.45" />
+                    <stop offset="45%" stop-color="#81c784" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#0b241c" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Brilho dos vagalumes -->
+                <radialGradient id="fireflyGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff59d" stop-opacity="1" />
+                    <stop offset="40%" stop-color="#dce775" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#dce775" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+
+            <!-- Céu -->
+            <rect width="1440" height="900" fill="url(#skyGrad)" />
+
+            <!-- Estrelas suaves -->
+            <g fill="#dcedc8" opacity="0.55">
+                <circle cx="210" cy="120" r="1.5" />
+                <circle cx="480" cy="90" r="2" />
+                <circle cx="650" cy="170" r="1.2" />
+                <circle cx="920" cy="110" r="1.8" />
+                <circle cx="1260" cy="150" r="1.5" />
+                <circle cx="1340" cy="240" r="1.2" />
+                <circle cx="130" cy="250" r="1.3" />
+            </g>
+
+            <!-- Lua e halo -->
+            <circle cx="1120" cy="190" r="190" fill="url(#moonGlow)" />
+            <circle cx="1120" cy="190" r="46" fill="#f1f8e9" opacity="0.9" />
+
+            <!-- Colinas ao fundo (camada distante) -->
+            <path d="M0,620 Q360,510 720,600 T1440,560 L1440,900 L0,900 Z" fill="#0c261d" />
+
+            <!-- Árvores distantes (silhuetas suaves) -->
+            <g fill="#0c261d">
+                <polygon points="180,600 220,430 260,600" />
+                <polygon points="230,600 280,390 330,600" />
+                <polygon points="560,600 605,440 650,600" />
+                <polygon points="880,590 930,410 980,590" />
+                <polygon points="1180,580 1230,400 1280,580" />
+            </g>
+
+            <!-- Colina intermediária -->
+            <path d="M0,690 Q420,610 880,680 T1440,650 L1440,900 L0,900 Z" fill="#081b14" />
+
+            <!-- Árvores médias -->
+            <g fill="#081b14">
+                <polygon points="70,710 135,440 200,710" />
+                <polygon points="390,690 445,470 500,690" />
+                <polygon points="1010,690 1070,450 1130,690" />
+                <polygon points="1290,680 1355,430 1420,680" />
+            </g>
+
+            <!-- Chão em primeiro plano e folhagens -->
+            <path d="M0,780 Q500,730 960,785 T1440,760 L1440,900 L0,900 Z" fill="#040f0b" />
+            <g fill="#040f0b">
+                <!-- Pinheiro canto esquerdo -->
+                <polygon points="-30,850 65,420 160,850" />
+                <polygon points="-20,730 65,360 150,730" />
+                <!-- Pinheiro canto direito -->
+                <polygon points="1270,850 1370,410 1470,850" />
+                <polygon points="1285,720 1370,350 1455,720" />
+            </g>
+
+            <!-- Vagalumes brilhando -->
+            <g>
+                <circle class="firefly" cx="290" cy="540" r="14" fill="url(#fireflyGlow)" />
+                <circle class="firefly" cx="520" cy="480" r="11" fill="url(#fireflyGlow)" />
+                <circle class="firefly" cx="760" cy="560" r="15" fill="url(#fireflyGlow)" />
+                <circle class="firefly" cx="980" cy="490" r="12" fill="url(#fireflyGlow)" />
+                <circle class="firefly" cx="1190" cy="550" r="14" fill="url(#fireflyGlow)" />
+            </g>
+        </svg>
+    
 </html>
