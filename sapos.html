@@ -36,7 +36,7 @@
                     to bottom,
                     rgba(4, 12, 26, 0.25) 0%,
                     rgba(4, 12, 26, 0.10) 50%,
-                    rgba(4, 12, 26, 0.35) 100%
+                    rgba(4, 12, 26, 0.30) 100%
                 ),
                 url("./sapoFundo.jpeg");
             background-size: cover;
@@ -44,16 +44,17 @@
             background-repeat: no-repeat;
             display: flex;
             justify-content: center;
-            align-items: flex-end;
+            align-items: center;
         }
 
-        /* CONTEÚDO POSICIONADO NA PARTE INFERIOR PARA NÃO TAMPAR A FRASE */
+        /* CONTEÚDO CENTRALIZADO NO VÃO ENTRE A FRASE E OS ANIMAIS */
         .content {
             position: relative;
             z-index: 2;
-            width: min(94%, 760px);
+            width: min(94%, 640px);
             text-align: center;
-            padding: 20px 16px 32px;
+            margin-top: 2vh;
+            padding: 8px 12px;
             animation: aparecer 1.2s ease forwards;
         }
 
@@ -62,7 +63,7 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            gap: clamp(14px, 3.5vw, 36px);
+            gap: clamp(10px, 2.5vw, 26px);
             flex-wrap: wrap;
         }
 
@@ -76,7 +77,7 @@
             flex-direction: column;
             align-items: center;
             transition: transform 0.35s ease, filter 0.35s ease;
-            filter: drop-shadow(0 10px 18px rgba(2, 8, 20, 0.9));
+            filter: drop-shadow(0 8px 14px rgba(2, 8, 20, 0.92));
         }
 
         .frog-card:nth-child(1) {
@@ -93,25 +94,27 @@
 
         .frog-card:hover,
         .frog-card:focus-visible {
-            transform: translateY(-8px) scale(1.06);
-            filter: drop-shadow(0 12px 22px rgba(255, 224, 130, 0.55));
+            transform: translateY(-6px) scale(1.08);
+            filter: drop-shadow(0 10px 18px rgba(255, 224, 130, 0.6));
             outline: none;
         }
 
-        /* TAMANHO REDUZIDO DOS SAPOS */
+        /* TAMANHO COMPACTO PARA CABER COM FOLGA NO ESPAÇO VAZIO */
         .frog-svg {
-            width: clamp(110px, 16vw, 150px);
+            width: clamp(78px, 10vw, 105px);
             height: auto;
         }
 
-        /* BOTÃO VOLTAR */
+        /* BOTÃO VOLTAR FIXO NO CANTO INFERIOR ESQUERDO */
         .back-link {
-            display: inline-block;
-            margin-top: 22px;
+            position: fixed;
+            bottom: 18px;
+            left: 22px;
+            z-index: 3;
             color: rgba(255, 255, 255, 0.92);
             text-decoration: none;
             font-size: 28px;
-            padding: 4px 12px;
+            padding: 6px 12px;
             transition: transform 0.3s ease, color 0.3s ease;
             text-shadow: 0 2px 12px rgba(2, 8, 20, 0.95);
         }
@@ -127,7 +130,7 @@
         @keyframes aparecer {
             from {
                 opacity: 0;
-                transform: translateY(18px);
+                transform: translateY(14px);
             }
             to {
                 opacity: 1;
@@ -141,7 +144,7 @@
                 transform: translateY(0);
             }
             50% {
-                transform: translateY(-7px);
+                transform: translateY(-5px);
             }
         }
 
@@ -152,19 +155,21 @@
             }
 
             .content {
-                padding: 16px 10px 24px;
+                margin-top: -1vh;
+                padding: 6px;
             }
 
             .frogs-grid {
-                gap: 10px;
+                gap: 6px;
             }
 
             .frog-svg {
-                width: 96px;
+                width: 68px;
             }
 
             .back-link {
-                margin-top: 16px;
+                bottom: 14px;
+                left: 14px;
                 font-size: 26px;
             }
         }
@@ -283,11 +288,11 @@
                     </svg>
                 </button>
             </div>
-
-            <a href="index.html" class="back-link" aria-label="Voltar para o início">
-                ←
-            </a>
         </section>
+
+        <a href="index.html" class="back-link" aria-label="Voltar para o início">
+            ←
+        </a>
     </main>
 </body>
 
