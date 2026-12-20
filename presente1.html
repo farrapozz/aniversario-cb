@@ -38,7 +38,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 24px 16px;
+            padding: 24px 16px 70px;
         }
 
         /* PARTÍCULAS DE LUZ FLUTUANDO */
@@ -91,7 +91,6 @@
             width: 100%;
             padding: 38px 34px;
             border-radius: 14px;
-            /* Fundo translúcido estilo pergaminho iluminado */
             background: linear-gradient(
                 145deg,
                 rgba(249, 240, 218, 0.80) 0%,
@@ -100,17 +99,14 @@
             );
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
-            /* Bordas e brilho dourado suave */
             border: 1.5px solid rgba(212, 175, 55, 0.65);
             box-shadow:
                 0 20px 50px rgba(0, 0, 0, 0.65),
                 0 0 35px rgba(255, 218, 121, 0.25),
                 inset 0 0 30px rgba(184, 134, 45, 0.22);
-            /* Animação de flutuação contínua */
             animation: parchmentFloat 6s ease-in-out infinite, fadeInScroll 1.2s ease-out;
         }
 
-        /* Moldura interna delicada */
         .parchment::before {
             content: "";
             position: absolute;
@@ -186,7 +182,6 @@
             box-shadow: 0 0 16px rgba(255, 213, 79, 0.65);
         }
 
-        /* Cores inspiradas nas iluminuras élficas */
         .letter-gold { color: #9c6b19; }
         .letter-red  { color: #8e2424; }
         .letter-green { color: #265c3b; }
@@ -199,30 +194,66 @@
             text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
         }
 
-        /* BOTÃO DISCRETO PARA VOLTAR AOS SAPINHOS */
-        .back-btn {
+        /* BOTÃO DE VOLTAR PARA A PÁGINA DOS SAPOS */
+        .back-link {
             position: fixed;
             bottom: 18px;
-            left: 20px;
+            left: 22px;
             z-index: 10;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(15, 25, 38, 0.65);
-            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(10, 20, 34, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 224, 130, 0.45);
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+            transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            color: #ffe082;
+            border-color: #ffe082;
+            background: rgba(18, 34, 56, 0.88);
+            transform: translateX(-5px);
+            outline: none;
+        }
+
+        /* BOTÃO DA MÚSICA */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(10, 20, 34, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 224, 130, 0.45);
             color: #ffe082;
-            text-decoration: none;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
             transition: all 0.25s ease;
         }
 
-        .back-btn:hover {
-            background: rgba(255, 224, 130, 0.2);
-            transform: scale(1.08);
+        .music-btn:hover {
+            background: rgba(18, 34, 56, 0.9);
+            border-color: #ffe082;
+            transform: scale(1.05);
         }
 
         /* RESPONSIVO PARA CELULAR */
@@ -244,6 +275,12 @@
             .verse {
                 font-size: 0.96rem;
                 line-height: 1.45;
+            }
+            .back-link {
+                bottom: 14px;
+                left: 14px;
+                font-size: 15px;
+                padding: 7px 14px;
             }
         }
     </style>
@@ -297,7 +334,76 @@
             </div>
         </article>
 
-        <a href="sapos.html" class="back-btn" title="Voltar">←</a>
+        <!-- Botão de voltar para sapos.html -->
+        <a href="sapos.html" class="back-link" aria-label="Voltar para os presentes">
+            ← Voltar
+        </a>
     </main>
+
+    <!-- ÁUDIO CONTÍNUO -->
+    <audio id="bg-music" loop>
+        <source src="./musica.m4a" type="audio/mp4">
+    </audio>
+
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Tocar ou pausar música">
+        🎵 Tocar
+    </button>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        music.volume = 0.4;
+
+        const savedTime = parseFloat(localStorage.getItem('bgMusicTime') || '0');
+        const shouldPlay = localStorage.getItem('bgMusicPlaying') === 'true';
+
+        if (!isNaN(savedTime) && savedTime > 0) {
+            music.currentTime = savedTime;
+        }
+
+        function updateButton() {
+            toggleBtn.textContent = music.paused ? '🎵 Tocar' : '⏸ Pausar';
+        }
+
+        if (shouldPlay) {
+            music.play().then(updateButton).catch(updateButton);
+        }
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (music.paused) {
+                music.play().then(() => {
+                    localStorage.setItem('bgMusicPlaying', 'true');
+                    updateButton();
+                });
+            } else {
+                music.pause();
+                localStorage.setItem('bgMusicPlaying', 'false');
+                updateButton();
+            }
+        });
+
+        const startOnce = () => {
+            if (localStorage.getItem('bgMusicPlaying') === null && music.paused) {
+                music.play().then(() => {
+                    localStorage.setItem('bgMusicPlaying', 'true');
+                    updateButton();
+                }).catch(() => {});
+            }
+            document.removeEventListener('click', startOnce);
+        };
+        document.addEventListener('click', startOnce);
+
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('bgMusicTime', music.currentTime);
+            }
+        }, 500);
+
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('bgMusicTime', music.currentTime);
+            localStorage.setItem('bgMusicPlaying', (!music.paused).toString());
+        });
+    </script>
 </body>
 </html>
