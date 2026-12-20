@@ -212,6 +212,35 @@
             outline: none;
         }
 
+        /* BOTÃO DA MÚSICA */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(10, 20, 34, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 224, 130, 0.45);
+            color: #ffe082;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            transition: all 0.25s ease;
+        }
+
+        .music-btn:hover {
+            background: rgba(18, 34, 56, 0.9);
+            border-color: #ffe082;
+            transform: scale(1.05);
+        }
+
         /* RESPONSIVO PARA CELULAR */
         @media (max-width: 540px) {
             .parchment {
@@ -277,5 +306,71 @@
             ← Voltar
         </a>
     </main>
+
+    <!-- ÁUDIO CONTÍNUO -->
+    <audio id="bg-music" loop>
+        <source src="./musica.m4a" type="audio/mp4">
+    </audio>
+
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Tocar ou pausar música">
+        🎵 Tocar
+    </button>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        music.volume = 0.4;
+
+        const savedTime = parseFloat(localStorage.getItem('bgMusicTime') || '0');
+        const shouldPlay = localStorage.getItem('bgMusicPlaying') === 'true';
+
+        if (!isNaN(savedTime) && savedTime > 0) {
+            music.currentTime = savedTime;
+        }
+
+        function updateButton() {
+            toggleBtn.textContent = music.paused ? '🎵 Tocar' : '⏸ Pausar';
+        }
+
+        if (shouldPlay) {
+            music.play().then(updateButton).catch(updateButton);
+        }
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (music.paused) {
+                music.play().then(() => {
+                    localStorage.setItem('bgMusicPlaying', 'true');
+                    updateButton();
+                });
+            } else {
+                music.pause();
+                localStorage.setItem('bgMusicPlaying', 'false');
+                updateButton();
+            }
+        });
+
+        const startOnce = () => {
+            if (localStorage.getItem('bgMusicPlaying') === null && music.paused) {
+                music.play().then(() => {
+                    localStorage.setItem('bgMusicPlaying', 'true');
+                    updateButton();
+                }).catch(() => {});
+            }
+            document.removeEventListener('click', startOnce);
+        };
+        document.addEventListener('click', startOnce);
+
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('bgMusicTime', music.currentTime);
+            }
+        }, 500);
+
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('bgMusicTime', music.currentTime);
+            localStorage.setItem('bgMusicPlaying', (!music.paused).toString());
+        });
+    </script>
 </body>
 </html>
