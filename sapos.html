@@ -58,12 +58,12 @@
             animation: aparecer 1.2s ease forwards;
         }
 
-        /* GRADE DOS 3 SAPOS */
+        /* GRADE DOS 2 SAPOS */
         .frogs-grid {
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            gap: clamp(10px, 2.5vw, 26px);
+            gap: clamp(18px, 4vw, 42px);
             flex-wrap: wrap;
         }
 
@@ -86,10 +86,6 @@
 
         .frog-card:nth-child(2) {
             animation: flutuar 4.2s ease-in-out 0.6s infinite;
-        }
-
-        .frog-card:nth-child(3) {
-            animation: flutuar 3.9s ease-in-out 1.2s infinite;
         }
 
         .frog-card:hover,
@@ -160,11 +156,11 @@
             }
 
             .frogs-grid {
-                gap: 6px;
+                gap: 16px;
             }
 
             .frog-svg {
-                width: 68px;
+                width: 72px;
             }
 
             .back-link {
@@ -216,8 +212,8 @@
                     </svg>
                 </a>
 
-                <!-- SAPINHO 2 (PRESENTE DOURADO COM LAÇO VERMELHO) -->
-                <button type="button" class="frog-card" aria-label="Sapinho com presente número 2">
+                <!-- SAPINHO 2 LINKADO PARA PRESENTE2.HTML -->
+                <a href="presente2.html" class="frog-card" aria-label="Sapinho com presente número 2">
                     <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
                         <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
                         <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
@@ -250,43 +246,7 @@
                         <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                         <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
                     </svg>
-                </button>
-
-                <!-- SAPINHO 3 (PRESENTE VERDE-ESMERALDA COM LAÇO DOURADO) -->
-                <button type="button" class="frog-card" aria-label="Sapinho com presente número 3">
-                    <svg class="frog-svg" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="52" cy="182" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="148" cy="182" rx="22" ry="12" fill="#3a7d44" />
-                        <ellipse cx="100" cy="144" rx="54" ry="48" fill="#4ea858" />
-                        <ellipse cx="100" cy="150" rx="38" ry="34" fill="#a7e09b" />
-                        <ellipse cx="100" cy="84" rx="52" ry="36" fill="#4ea858" />
-                        <circle cx="70" cy="52" r="18" fill="#4ea858" />
-                        <circle cx="130" cy="52" r="18" fill="#4ea858" />
-                        <circle cx="70" cy="52" r="12" fill="#ffffff" />
-                        <circle cx="130" cy="52" r="12" fill="#ffffff" />
-                        <circle cx="68" cy="50" r="6" fill="#132a18" />
-                        <circle cx="128" cy="50" r="6" fill="#132a18" />
-                        <circle cx="70" cy="48" r="2" fill="#ffffff" />
-                        <circle cx="130" cy="48" r="2" fill="#ffffff" />
-                        <ellipse cx="64" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
-                        <ellipse cx="136" cy="88" rx="8" ry="5" fill="#f48fb1" opacity="0.7" />
-                        <path d="M 84 90 Q 100 102 116 90" stroke="#1b4332" stroke-width="3.5" fill="none" stroke-linecap="round" />
-
-                        <!-- CAIXA DE PRESENTE 3 -->
-                        <path d="M 100 116 C 84 100, 72 114, 96 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
-                        <path d="M 100 116 C 116 100, 128 114, 104 118 Z" fill="#ffd54f" stroke="#c79100" stroke-width="1.5" />
-                        <circle cx="100" cy="117" r="4.5" fill="#ffca28" stroke="#c79100" stroke-width="1.5" />
-                        <rect x="66" y="128" width="68" height="54" rx="6" fill="#1b5e20" stroke="#0d3b12" stroke-width="2.5" />
-                        <rect x="94" y="128" width="12" height="54" fill="#ffd54f" />
-                        <rect x="62" y="117" width="76" height="14" rx="4" fill="#2e7d32" stroke="#0d3b12" stroke-width="2.5" />
-                        <rect x="94" y="117" width="12" height="14" fill="#ffe082" />
-                        <circle cx="100" cy="156" r="16" fill="#fffdf7" stroke="#c79100" stroke-width="2" />
-                        <text x="100" y="164" text-anchor="middle" fill="#1b5e20" font-family="Georgia, serif" font-size="24" font-weight="bold">3</text>
-
-                        <circle cx="62" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                        <circle cx="138" cy="152" r="11" fill="#5ec269" stroke="#2d6a36" stroke-width="2" />
-                    </svg>
-                </button>
+                </a>
             </div>
         </section>
 
